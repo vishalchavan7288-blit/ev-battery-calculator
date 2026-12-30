@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Battery Calculator</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;padding:20px}
+.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{width:100%;padding:10px;margin:5px 0 15px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2e7d32;color:white;border:0;border-radius:10px;font-size:16px}
+.result{background:#e8f5e9;padding:15px;border-radius:10px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🔋 EV Battery Calculator</h2>
+<p>Automobile Engineering Project</p>
+
+<label>Battery Voltage (V)</label>
+<input id="v" type="number" value="48">
+
+<label>Battery Capacity (Ah)</label>
+<input id="ah" type="number" value="30">
+
+<label>Motor Power (W)</label>
+<input id="p" type="number" value="1000">
+
+<label>Average Speed (km/h)</label>
+<input id="s" type="number" value="40">
+
+<label>Charger Power (W)</label>
+<input id="c" type="number" value="500">
+
+<button onclick="calc()">Calculate</button>
+
+<div class="result" id="out">Result yaha dikhega</div>
+</div>
+
+<script>
+function calc(){
+let v=+document.getElementById('v').value;
+let ah=+document.getElementById('ah').value;
+let p=+document.getElementById('p').value;
+let s=+document.getElementById('s').value;
+let c=+document.getElementById('c').value;
+
+let energy=v*ah;
+let usable=energy*0.85;
+let whkm=p/s;
+let range=usable/whkm;
+let time=energy/c;
+
+document.getElementById('out').innerHTML=
+"<b>Battery Energy:</b> "+(energy/1000).toFixed(2)+" kWh<br>"+
+"<b>Estimated Range:</b> "+range.toFixed(1)+" km<br>"+
+"<b>Charging Time:</b> "+time.toFixed(1)+" hours<br>"+
+"<b>Current:</b> "+(p/v).toFixed(1)+" A";
+}
+calc();
+</script>
+</body>
+</html>
